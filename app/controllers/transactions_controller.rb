@@ -26,6 +26,26 @@ class TransactionsController < ApplicationController
     end
   end
 
+# Loads an existing transaction for editing.
+def edit
+  @transaction = Transaction.find(params[:id])
+  @categories = Category.order(:name)
+end
+
+# Updates an existing transaction.
+def update
+  @transaction = Transaction.find(params[:id])
+
+  if @transaction.update(transaction_params)
+    redirect_to transactions_path,
+                notice: "Transaction updated successfully."
+  else
+    # Reload categories and show validation errors.
+    @categories = Category.order(:name)
+    render :edit, status: :unprocessable_entity
+  end
+end
+
   private
 
   # Limits submitted data to the fields used by transactions.

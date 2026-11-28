@@ -33,6 +33,7 @@
               <th scope="col">Category</th>
               <th scope="col">Type</th>
               <th scope="col" class="text-end">Amount</th>
+              <th scope="col" class="text-end">Actions</th>
             </tr>
           </thead>
 
@@ -52,6 +53,10 @@
                 </td>
                 <td class="text-end fw-semibold">
                   <%= number_to_currency(transaction.amount, unit: "€") %>
+                  <td class="text-end">
+                  <%= link_to "Edit", edit_transaction_path(transaction),
+                    class: "btn btn-sm btn-outline-primary" %>
+                </td>
                 </td>
               </tr>
             <% end %>
