@@ -46,6 +46,16 @@ def update
   end
 end
 
+# Deletes an existing transaction.
+def destroy
+  @transaction = Transaction.find(params[:id])
+  @transaction.destroy!
+
+  redirect_to transactions_path,
+              notice: "Transaction deleted successfully.",
+              status: :see_other
+end
+
   private
 
   # Limits submitted data to the fields used by transactions.

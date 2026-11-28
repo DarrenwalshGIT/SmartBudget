@@ -51,12 +51,25 @@
                     <span class="badge text-bg-danger">Expense</span>
                   <% end %>
                 </td>
+
                 <td class="text-end fw-semibold">
                   <%= number_to_currency(transaction.amount, unit: "€") %>
-                  <td class="text-end">
-                  <%= link_to "Edit", edit_transaction_path(transaction),
-                    class: "btn btn-sm btn-outline-primary" %>
                 </td>
+
+                <td>
+                  <div class="d-flex justify-content-end gap-2">
+                    <%= link_to "Edit", edit_transaction_path(transaction),
+                                class: "btn btn-sm btn-outline-primary" %>
+
+                    <%= button_to "Delete", transaction_path(transaction),
+                                  method: :delete,
+                                  class: "btn btn-sm btn-outline-danger",
+                                  form: {
+                                    data: {
+                                      turbo_confirm: "Are you sure you want to delete this transaction?"
+                                    }
+                                  } %>
+                  </div>
                 </td>
               </tr>
             <% end %>

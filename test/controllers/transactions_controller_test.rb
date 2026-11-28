@@ -44,4 +44,20 @@ class TransactionsControllerTest < ActionDispatch::IntegrationTest
     assert_equal BigDecimal("120.50"), transaction.amount
     assert_equal "expense", transaction.transaction_type
   end
+
+  # Checks that a transaction is removed successfully.
+  test "should delete a transaction" do
+    transaction = transactions(:one)
+
+    # Confirm that deleting reduces the number of records by one.
+    assert_difference("Transaction.count", -1) do
+      delete transaction_path(transaction)
+    end
+
+    # Return to the Transactions page after deletion.
+    assert_redirected_to transactions_path
+
+    # Confirm the deleted transaction no longer exists.
+    assert_not Transaction.exists?(transaction.id)
+  end
 end
