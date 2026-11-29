@@ -60,4 +60,45 @@ class TransactionsControllerTest < ActionDispatch::IntegrationTest
     # Confirm the deleted transaction no longer exists.
     assert_not Transaction.exists?(transaction.id)
   end
+
+  # Checks that an existing transaction can be updated.
+  test "should update a transaction" do
+    transaction = transactions(:one)
+
+    patch transaction_path(transaction), params: {
+      transaction: {
+        description: "Updated weekly groceries",
+        amount: "85.50"
+      }
+    }
+
+    # Confirm the user returns to the Transactions page.
+    assert_redirected_to transactions_path
+
+    # Reload the transaction to check the saved database values.
+    transaction.reload
+    assert_equal "Updated weekly groceries", transaction.description
+    assert_equal BigDecimal("85.50"), transaction.amount
+  end
+
+  # Checks that invalid changes are rejected.
+  test "should not update a transaction with invalid data" do
+    transaction = transactions(:one)
+    original_description = transaction.description
+
+    # A blank description should fail validation.
+    patch transaction_path(transaction), params: {
+      transaction: {
+        description: ""
+      }
+    }
+
+    # The edit form should display validation errors.
+    assert_response :unprocessable_entity
+    assert_select ".alert-danger"
+
+    # Confirm the original database value has not changed.
+    transaction.reload
+    assert_equal original_description, transaction.description
+  end
 end
