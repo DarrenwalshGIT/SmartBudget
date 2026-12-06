@@ -16,7 +16,6 @@ class CategoriesControllerTest < ActionDispatch::IntegrationTest
     assert_select "h1", text: "Categories"
   end
 
-
   # CREATE: Check that submitting valid category information
   # saves a new record to PostgreSQL and redirects to its page.
   test "should create a category" do
